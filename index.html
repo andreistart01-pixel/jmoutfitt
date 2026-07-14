@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JM OUTFIT — Vestuário, Importados e Personalização</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#08080a;
+    --bg-2:#0e0e12;
+    --surface:#161619;
+    --surface-2:#1e1e23;
+    --line: rgba(244,242,234,0.09);
+    --line-strong: rgba(244,242,234,0.22);
+    --text:#f5f3ec;
+    --text-dim:#96959c;
+    --red:#d5232c;
+    --red-glow: rgba(213,35,44,0.45);
+    --gold:#c9a227;
+    --gold-glow: rgba(201,162,39,0.45);
+    --white-glow: rgba(245,243,236,0.25);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Manrope', sans-serif;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  img{max-width:100%; display:block;}
+  a{color:inherit; text-decoration:none;}
+  .display{font-family:'Anton', sans-serif; font-weight:400; text-transform:uppercase;}
+  .mono{font-family:'JetBrains Mono', monospace;}
+  .wrap{max-width:1180px; margin:0 auto; padding:0 24px;}
+  .eyebrow{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px; letter-spacing:0.16em; text-transform:uppercase;
+    color:var(--gold); font-weight:500; display:inline-flex; align-items:center; gap:10px;
+  }
+  .eyebrow::before{content:''; width:18px; height:1px; background:var(--gold); display:inline-block;}
+
+  /* background texture */
+  body::before{
+    content:''; position:fixed; inset:0; pointer-events:none; z-index:0;
+    background-image:radial-gradient(rgba(255,255,255,0.035) 1px, transparent 1px);
+    background-size:26px 26px;
+    mask-image:radial-gradient(ellipse 80% 60% at 50% 0%, black 40%, transparent 90%);
+  }
+
+  /* reveal on scroll */
+  .reveal{opacity:0; transform:translateY(28px); transition:opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1);}
+  .reveal.in-view{opacity:1; transform:translateY(0);}
+  .reveal-stagger > *{opacity:0; transform:translateY(24px); transition:opacity .6s ease, transform .6s ease;}
+  .reveal-stagger.in-view > *{opacity:1; transform:translateY(0);}
+  .reveal-stagger.in-view > *:nth-child(1){transition-delay:.05s;}
+  .reveal-stagger.in-view > *:nth-child(2){transition-delay:.15s;}
+  .reveal-stagger.in-view > *:nth-child(3){transition-delay:.25s;}
+
+  /* ===== NAV ===== */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(8,8,10,0.78); backdrop-filter:blur(14px) saturate(140%);
+    border-bottom:1px solid var(--line);
+  }
+  nav.wrap{display:flex; align-items:center; justify-content:space-between; height:76px;}
+  .logo-mark{display:flex; align-items:baseline; gap:2px; line-height:1;}
+  .logo-mark .jm{font-family:'Anton'; font-size:23px; color:var(--text);}
+  .logo-mark .outfit{font-family:'Anton'; font-size:23px; -webkit-text-stroke:1.2px var(--text); color:transparent;}
+  .logo-sub{font-family:'JetBrains Mono'; font-size:9px; letter-spacing:0.16em; color:var(--text-dim); margin-top:3px;}
+  .nav-links{display:none; align-items:center; gap:30px; font-size:14px; font-weight:600;}
+  .nav-links a{color:var(--text-dim); transition:color .2s; position:relative;}
+  .nav-links a::after{content:''; position:absolute; left:0; bottom:-6px; width:0; height:1px; background:var(--gold); transition:width .25s ease;}
+  .nav-links a:hover{color:var(--text);}
+  .nav-links a:hover::after{width:100%;}
+  @media(min-width:860px){ .nav-links{display:flex;} }
+  .nav-cta{
+    display:inline-flex; align-items:center; gap:8px; padding:11px 18px;
+    background:var(--red); color:#fff; border-radius:999px; font-size:13px; font-weight:700;
+    box-shadow:0 0 0 0 var(--red-glow); transition:box-shadow .3s ease, transform .15s ease;
+  }
+  .nav-cta:hover{box-shadow:0 0 0 6px var(--red-glow); transform:translateY(-1px);}
+
+  /* ===== HERO ===== */
+  .hero{
+    position:relative; overflow:hidden; padding:120px 0 0;
+    background:
+      radial-gradient(ellipse 65% 55% at 50% -10%, rgba(213,35,44,0.22), transparent 62%),
+      radial-gradient(ellipse 50% 40% at 85% 10%, rgba(201,162,39,0.10), transparent 60%),
+      var(--bg);
+  }
+  .hero-inner{position:relative; z-index:1; text-align:center; max-width:840px; margin:0 auto;}
+  .hero-word{
+    font-size:clamp(54px, 11.5vw, 128px); line-height:0.9;
+    display:flex; justify-content:center; align-items:baseline; gap:6px; flex-wrap:wrap;
+    animation:heroIn 1s cubic-bezier(.2,.8,.2,1) both;
+  }
+  .hero-word .jm{color:var(--text);}
+  .hero-word .outfit{color:transparent; -webkit-text-stroke:2px var(--text);}
+  @keyframes heroIn{ from{opacity:0; transform:translateY(30px) scale(.97);} to{opacity:1; transform:translateY(0) scale(1);} }
+  .hero-sub{
+    margin-top:16px; font-family:'JetBrains Mono'; font-size:clamp(12px,2vw,15px);
+    letter-spacing:0.24em; text-transform:uppercase; color:var(--text-dim); font-weight:500;
+    animation:fadeUp .8s .25s cubic-bezier(.2,.8,.2,1) both;
+  }
+  .hero-sub .rule{display:inline-block; width:48px; height:1px; background:var(--red); vertical-align:middle; margin:0 12px -2px;}
+  .hero-tag{margin:26px auto 0; max-width:540px; color:var(--text-dim); font-size:17px; animation:fadeUp .8s .35s cubic-bezier(.2,.8,.2,1) both;}
+  @keyframes fadeUp{ from{opacity:0; transform:translateY(16px);} to{opacity:1; transform:translateY(0);} }
+
+  /* marquee */
+  .marquee{
+    margin-top:56px; border-top:1px solid var(--line); border-bottom:1px solid var(--line);
+    overflow:hidden; white-space:nowrap; position:relative;
+  }
+  .marquee-track{display:inline-flex; animation:scroll 26s linear infinite;}
+  .marquee-track span{
+    font-family:'Anton'; font-size:15px; letter-spacing:0.06em; text-transform:uppercase;
+    color:var(--text-dim); padding:16px 28px; display:inline-flex; align-items:center; gap:28px;
+  }
+  .marquee-track span::after{content:'✕'; color:var(--red); font-size:11px;}
+  @keyframes scroll{ from{transform:translateX(0);} to{transform:translateX(-50%);} }
+
+  /* ===== LINK WIDGETS ===== */
+  .widgets{
+    padding:64px 0 96px;
+  }
+  .widget-grid{display:grid; grid-template-columns:1fr; gap:18px;}
+  @media(min-width:800px){ .widget-grid{grid-template-columns:repeat(3,1fr);} }
+
+  .link-widget{
+    position:relative; display:flex; flex-direction:column; gap:16px;
+    background:linear-gradient(160deg, var(--surface-2), var(--surface));
+    border:1px solid var(--line); border-radius:16px; padding:26px 24px;
+    overflow:hidden; transition:transform .3s cubic-bezier(.2,.8,.2,1), border-color .3s ease, box-shadow .3s ease;
+  }
+  .link-widget::before{
+    content:''; position:absolute; inset:0; opacity:0; transition:opacity .35s ease;
+    background:radial-gradient(120px 120px at var(--mx,50%) var(--my,0%), rgba(255,255,255,0.08), transparent 70%);
+  }
+  .link-widget:hover::before{opacity:1;}
+  .link-widget:hover{transform:translateY(-6px);}
+  .lw-icon{
+    width:46px; height:46px; border-radius:12px; display:flex; align-items:center; justify-content:center;
+    background:var(--surface); border:1px solid var(--line-strong); flex-shrink:0;
+  }
+  .lw-icon svg{width:22px; height:22px;}
+  .lw-title{font-family:'Anton'; font-size:19px; text-transform:uppercase; letter-spacing:0.01em; margin-top:2px;}
+  .lw-desc{color:var(--text-dim); font-size:13.5px; line-height:1.5;}
+  .lw-addr{
+    margin-top:auto; padding-top:14px; border-top:1px solid var(--line);
+    display:flex; align-items:center; justify-content:space-between; gap:10px;
+  }
+  .lw-addr span{font-family:'JetBrains Mono'; font-size:12.5px; color:var(--text-dim); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+  .lw-arrow{
+    width:26px; height:26px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+    border:1px solid var(--line-strong); flex-shrink:0; transition:transform .3s ease, background .3s ease, border-color .3s ease;
+  }
+  .lw-arrow svg{width:12px; height:12px;}
+  .link-widget:hover .lw-arrow{transform:rotate(45deg); background:var(--text); border-color:var(--text);}
+  .link-widget:hover .lw-arrow svg{color:var(--bg);}
+
+  .lw-red:hover{border-color:var(--red); box-shadow:0 20px 50px -25px var(--red-glow);}
+  .lw-red .lw-icon{color:var(--red);}
+  .lw-gold:hover{border-color:var(--gold); box-shadow:0 20px 50px -25px var(--gold-glow);}
+  .lw-gold .lw-icon{color:var(--gold);}
+  .lw-white:hover{border-color:var(--line-strong); box-shadow:0 20px 50px -25px var(--white-glow);}
+  .lw-white .lw-icon{color:var(--text);}
+
+  /* ===== SECTIONS ===== */
+  section{padding:100px 0; position:relative; z-index:1;}
+  .sec-head{max-width:640px; margin-bottom:52px;}
+  .sec-head h2{font-size:clamp(32px,4.6vw,46px); margin-top:12px; line-height:1.06;}
+  .sec-head p{color:var(--text-dim); margin-top:14px; font-size:16px;}
+
+  /* ===== PERSONALIZATION ===== */
+  .personalize{background:var(--bg-2); border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
+  .perso-grid{display:grid; grid-template-columns:1fr; gap:52px; align-items:center;}
+  @media(min-width:900px){ .perso-grid{grid-template-columns:1.05fr 1fr;} }
+  .perso-list{list-style:none; margin-top:26px; display:flex; flex-direction:column; gap:18px;}
+  .perso-list li{display:flex; gap:14px; font-size:15px; color:var(--text); align-items:flex-start;}
+  .perso-list b{
+    font-family:'Anton'; font-size:13px; color:var(--gold); width:30px; height:30px; flex-shrink:0;
+    border:1px solid var(--gold); border-radius:50%; display:flex; align-items:center; justify-content:center;
+  }
+  .perso-form{display:flex; gap:10px; margin-top:32px; flex-wrap:wrap;}
+  .perso-form input{
+    flex:1; min-width:150px; background:var(--surface); border:1px solid var(--line-strong);
+    color:var(--text); padding:14px 16px; font-family:'Manrope'; font-size:14px; border-radius:10px;
+    transition:border-color .2s ease;
+  }
+  .perso-form input:focus{outline:none; border-color:var(--gold);}
+  .perso-form input#num{max-width:90px; text-align:center;}
+  .perso-cta{
+    display:inline-flex; align-items:center; gap:10px; padding:14px 24px; border-radius:10px;
+    background:var(--gold); color:#161403; font-weight:800; font-size:14px; white-space:nowrap;
+    transition:transform .15s ease, box-shadow .3s ease;
+  }
+  .perso-cta:hover{transform:translateY(-2px); box-shadow:0 14px 30px -12px var(--gold-glow);}
+
+  .jersey-card{
+    background:linear-gradient(160deg, #1a1a1d, #0c0c0e);
+    border:1px solid var(--line-strong); border-radius:20px;
+    padding:42px 30px 32px; position:relative; overflow:hidden;
+    box-shadow:0 40px 80px -35px rgba(0,0,0,0.8);
+  }
+  .jersey-card::before{
+    content:''; position:absolute; top:0; left:0; right:0; height:5px;
+    background:linear-gradient(90deg, var(--red), #fff, var(--text));
+  }
+  .jersey-glow{
+    position:absolute; inset:0; opacity:0; pointer-events:none;
+    background:radial-gradient(220px 220px at 50% 55%, rgba(201,162,39,0.35), transparent 70%);
+    transition:opacity .5s ease;
+  }
+  .jersey-glow.flash{opacity:1; animation:pressFlash .6s ease;}
+  @keyframes pressFlash{ 0%{opacity:0;} 30%{opacity:1;} 100%{opacity:0;} }
+  .jersey-name{
+    font-family:'Anton'; text-align:center; color:var(--gold); position:relative; z-index:1;
+    font-size:clamp(20px,4vw,28px); letter-spacing:0.04em; text-transform:uppercase; min-height:34px; word-break:break-word;
+  }
+  .jersey-number{
+    font-family:'Anton'; text-align:center; color:var(--gold); position:relative; z-index:1;
+    font-size:clamp(94px,18vw,156px); line-height:0.95; margin-top:6px; -webkit-text-stroke:2px #3a3416;
+  }
+  .jersey-foot{
+    display:flex; justify-content:space-between; margin-top:20px; position:relative; z-index:1;
+    font-family:'JetBrains Mono'; font-size:11px; letter-spacing:0.1em; text-transform:uppercase; color:var(--text-dim);
+  }
+  .jersey-foot .live{display:flex; align-items:center; gap:6px;}
+  .live-dot{width:6px; height:6px; border-radius:50%; background:var(--gold); animation:pulseDot 1.6s ease infinite;}
+  @keyframes pulseDot{ 0%,100%{opacity:1; transform:scale(1);} 50%{opacity:.4; transform:scale(.7);} }
+
+  /* ===== CATEGORIES ===== */
+  .cat-grid{display:grid; grid-template-columns:1fr; gap:1px; background:var(--line); border:1px solid var(--line); border-radius:16px; overflow:hidden;}
+  @media(min-width:720px){ .cat-grid{grid-template-columns:repeat(3,1fr);} }
+  .cat-card{background:var(--bg); padding:36px 28px; transition:background .3s ease; position:relative;}
+  .cat-card:hover{background:var(--surface);}
+  .cat-num{font-family:'JetBrains Mono'; font-size:12px; color:var(--red);}
+  .cat-card h3{font-family:'Anton'; font-size:23px; margin-top:14px; text-transform:uppercase;}
+  .cat-card p{color:var(--text-dim); font-size:14px; margin-top:10px;}
+
+  /* ===== TRUST ===== */
+  .trust{background:var(--bg-2); border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
+  .trust-grid{display:grid; grid-template-columns:1fr; gap:0;}
+  @media(min-width:720px){ .trust-grid{grid-template-columns:repeat(3,1fr);} }
+  .trust-item{padding:10px 0; border-top:1px solid var(--line);}
+  @media(min-width:720px){ .trust-item{border-top:none; border-left:1px solid var(--line); padding:4px 32px;} .trust-item:first-child{border-left:none; padding-left:0;} }
+  .trust-item h4{font-family:'Anton'; font-size:18px; text-transform:uppercase;}
+  .trust-item p{color:var(--text-dim); font-size:14px; margin-top:10px;}
+
+  /* ===== FINAL CTA ===== */
+  .final-cta{
+    background:radial-gradient(ellipse 60% 80% at 50% 100%, rgba(213,35,44,0.18), transparent 60%), var(--bg);
+    text-align:center;
+  }
+  .final-cta h2{font-size:clamp(32px,5.5vw,54px); max-width:680px; margin:14px auto 0;}
+  .final-cta p{color:var(--text-dim); margin:16px auto 0; max-width:460px;}
+
+  /* ===== FOOTER ===== */
+  footer{padding:56px 0 40px; border-top:1px solid var(--line);}
+  .foot-grid{display:flex; flex-direction:column; gap:32px;}
+  @media(min-width:760px){ .foot-grid{flex-direction:row; justify-content:space-between; align-items:flex-start;} }
+  .foot-bottom{
+    margin-top:48px; padding-top:24px; border-top:1px solid var(--line);
+    display:flex; flex-direction:column; gap:8px; font-family:'JetBrains Mono'; font-size:12px; color:var(--text-dim);
+  }
+  @media(min-width:760px){ .foot-bottom{flex-direction:row; justify-content:space-between;} }
+
+  /* ===== FLOATING WHATSAPP ===== */
+  .float-wa{
+    position:fixed; right:22px; bottom:22px; z-index:60;
+    display:flex; align-items:center; gap:10px;
+    background:#1fae4c; color:#fff; padding:15px 22px; border-radius:999px;
+    font-weight:700; font-size:14px; box-shadow:0 14px 34px rgba(0,0,0,0.45);
+    transition:transform .2s ease;
+  }
+  .float-wa::before{
+    content:''; position:absolute; inset:0; border-radius:999px; background:#1fae4c;
+    animation:ring 2.2s ease-out infinite; z-index:-1;
+  }
+  @keyframes ring{ 0%{box-shadow:0 0 0 0 rgba(31,174,76,0.55);} 100%{box-shadow:0 0 0 18px rgba(31,174,76,0);} }
+  .float-wa:hover{transform:translateY(-3px);}
+  .float-wa svg{width:20px; height:20px; flex-shrink:0;}
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation:none !important; transition:none !important;}
+    .reveal, .reveal-stagger > *{opacity:1 !important; transform:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <div>
+      <div class="logo-mark"><span class="jm">JM</span><span class="outfit">OUTFIT</span></div>
+      <div class="logo-sub">VESTUÁRIO E IMPORTADOS</div>
+    </div>
+    <div class="nav-links">
+      <a href="#personalizacao">Personalização</a>
+      <a href="#categorias">Produtos</a>
+      <a href="#contato">Contato</a>
+    </div>
+    <a class="nav-cta" href="https://wa.me/557185037832?text=Oi!%20Vim%20pelo%20site%20e%20quero%20saber%20mais." target="_blank" rel="noopener">Fale agora</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-inner">
+    <p class="eyebrow">Streetwear · Importados · Personalização</p>
+    <h1 class="hero-word"><span class="jm">JM</span><span class="outfit">OUTFIT</span></h1>
+    <p class="hero-sub">Vestuário<span class="rule"></span>e Importados</p>
+    <p class="hero-tag">Peças selecionadas para o guarda-roupa masculino, itens importados originais e personalização de nome e número aplicada na hora.</p>
+  </div>
+  <div class="marquee">
+    <div class="marquee-track">
+      <span>Streetwear</span><span>Importados</span><span>Personalização</span><span>Times e Uniformes</span><span>Atendimento via WhatsApp</span>
+      <span>Streetwear</span><span>Importados</span><span>Personalização</span><span>Times e Uniformes</span><span>Atendimento via WhatsApp</span>
+    </div>
+  </div>
+</section>
+
+<section class="widgets" id="contato">
+  <div class="wrap">
+    <div class="widget-grid reveal-stagger">
+
+      <a class="link-widget lw-red" href="https://wa.me/557185037832?text=Oi!%20Vim%20pelo%20site%20e%20quero%20saber%20mais." target="_blank" rel="noopener">
+        <div class="lw-icon">
+          <svg viewBox="0 0 32 32" fill="currentColor"><path d="M16.001 3C9.373 3 4 8.373 4 15c0 2.34.652 4.53 1.786 6.4L4 29l7.79-1.755A11.94 11.94 0 0 0 16 27c6.628 0 12-5.373 12-12S22.629 3 16.001 3zm0 21.818c-1.94 0-3.79-.518-5.376-1.503l-.386-.234-4.622 1.041 1.06-4.505-.252-.398A9.77 9.77 0 0 1 5.727 15c0-5.673 4.6-10.273 10.274-10.273S26.273 9.327 26.273 15 20.673 24.818 16 24.818zm5.66-7.573c-.31-.155-1.833-.905-2.117-1.008-.284-.104-.492-.155-.699.155-.207.31-.802 1.008-.984 1.216-.181.207-.362.233-.673.078-.31-.155-1.309-.482-2.493-1.536-.921-.822-1.543-1.837-1.724-2.147-.181-.31-.02-.478.136-.633.14-.14.31-.362.465-.543.155-.181.207-.31.31-.518.104-.207.052-.388-.026-.543-.078-.155-.699-1.684-.958-2.306-.252-.605-.508-.523-.699-.533-.181-.008-.388-.01-.595-.01-.207 0-.543.078-.828.388-.284.31-1.086 1.062-1.086 2.59 0 1.529 1.112 3.006 1.267 3.214.155.207 2.19 3.343 5.307 4.689.741.32 1.319.511 1.77.654.744.237 1.42.204 1.955.124.596-.089 1.833-.75 2.093-1.474.259-.724.259-1.345.181-1.474-.078-.129-.284-.207-.595-.362z"/></svg>
+        </div>
+        <div>
+          <div class="lw-title">WhatsApp</div>
+          <p class="lw-desc">Dúvidas, tamanhos, prazos e pedidos de personalização — respondemos direto por aqui.</p>
+        </div>
+        <div class="lw-addr">
+          <span>wa.me/557185037832</span>
+          <div class="lw-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19L19 5M19 5H8M19 5V16"/></svg></div>
+        </div>
+      </a>
+
+      <a class="link-widget lw-white" href="https://www.instagram.com/jmoutfitt_?igsh=aXc2cHViNXBoYXNj" target="_blank" rel="noopener">
+        <div class="lw-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1"/></svg>
+        </div>
+        <div>
+          <div class="lw-title">Instagram</div>
+          <p class="lw-desc">Lançamentos, peças personalizadas prontas e bastidores da loja.</p>
+        </div>
+        <div class="lw-addr">
+          <span>instagram.com/jmoutfitt_</span>
+          <div class="lw-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19L19 5M19 5H8M19 5V16"/></svg></div>
+        </div>
+      </a>
+
+      <a class="link-widget lw-gold" href="https://drive.google.com/drive/mobile/folders/1-PRPR7p9YzsWdFLE4_6SlIOJYIeGyvCQ?utm_source=ig&utm_medium=social&utm_content=link_in_bio" target="_blank" rel="noopener">
+        <div class="lw-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v12m0 0-4-4m4 4 4-4"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
+        </div>
+        <div>
+          <div class="lw-title">Catálogo</div>
+          <p class="lw-desc">Todas as peças, times e modelos disponíveis, atualizados direto no Drive.</p>
+        </div>
+        <div class="lw-addr">
+          <span>drive.google.com/jmoutfit</span>
+          <div class="lw-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19L19 5M19 5H8M19 5V16"/></svg></div>
+        </div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<section class="personalize" id="personalizacao">
+  <div class="wrap perso-grid">
+    <div class="reveal">
+      <p class="eyebrow">Nosso diferencial</p>
+      <h2 class="sec-head" style="margin-bottom:0;">Personalização de nome e número, na hora</h2>
+      <p style="color:var(--text-dim); margin-top:14px; font-size:16px; max-width:460px;">
+        Aplicação térmica de alta durabilidade em camisas, camisetas e uniformes. Escolha a peça, envie o nome e o número, e receba pronto pra vestir.
+      </p>
+      <ul class="perso-list">
+        <li><b>1</b> Escolha a peça no catálogo ou no Instagram</li>
+        <li><b>2</b> Envie nome, número e time pelo WhatsApp</li>
+        <li><b>3</b> Aplicação é feita e a peça é preparada pra entrega</li>
+      </ul>
+      <div class="perso-form">
+        <input type="text" id="nameInput" placeholder="Digite um nome" maxlength="14" value="SEU NOME">
+        <input type="text" id="numInput" placeholder="Nº" maxlength="2" value="10">
+        <a class="perso-cta" href="https://wa.me/557185037832?text=Oi!%20Quero%20personalizar%20uma%20pe%C3%A7a." target="_blank" rel="noopener">Personalizar agora</a>
+      </div>
+    </div>
+
+    <div class="jersey-card reveal">
+      <div class="jersey-glow" id="jerseyGlow"></div>
+      <div class="jersey-name" id="jerseyName">SEU NOME</div>
+      <div class="jersey-number" id="jerseyNumber">10</div>
+      <div class="jersey-foot">
+        <span>JM Outfit</span>
+        <span class="live"><span class="live-dot"></span>preview ao vivo</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="categorias">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="eyebrow">O que você encontra</p>
+      <h2>Streetwear, importados e uniformes</h2>
+      <p>Seleção pensada pro dia a dia e pra quem quer peça de time com identidade própria.</p>
+    </div>
+    <div class="cat-grid reveal-stagger">
+      <div class="cat-card">
+        <p class="cat-num">01</p>
+        <h3>Streetwear</h3>
+        <p>Camisetas, moletons e essenciais do vestuário masculino do dia a dia.</p>
+      </div>
+      <div class="cat-card">
+        <p class="cat-num">02</p>
+        <h3>Importados</h3>
+        <p>Peças e acessórios trazidos de fora, com curadoria e disponibilidade limitada.</p>
+      </div>
+      <div class="cat-card">
+        <p class="cat-num">03</p>
+        <h3>Uniformes e Times</h3>
+        <p>Camisas de futebol prontas para receber nome, número e escudo do seu time.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="trust">
+  <div class="wrap">
+    <div class="trust-grid reveal-stagger">
+      <div class="trust-item">
+        <h4>Atendimento direto</h4>
+        <p>Fale com a gente pelo WhatsApp e tire dúvidas sobre tamanho, prazo e forma de pagamento.</p>
+      </div>
+      <div class="trust-item">
+        <h4>Personalização própria</h4>
+        <p>Nome e número aplicados na peça antes da entrega, sem intermediário.</p>
+      </div>
+      <div class="trust-item">
+        <h4>Catálogo sempre atualizado</h4>
+        <p>Novas peças e times chegam direto no catálogo e no Instagram.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="final-cta">
+  <div class="wrap reveal">
+    <p class="eyebrow" style="justify-content:center;">Fale com a gente</p>
+    <h2>Pronto pra montar seu próximo look?</h2>
+    <p>Escolha um canal lá em cima e comece agora — catálogo, dúvidas ou personalização.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="logo-mark"><span class="jm">JM</span><span class="outfit">OUTFIT</span></div>
+        <div class="logo-sub" style="margin-top:6px;">VESTUÁRIO E IMPORTADOS</div>
+        <p style="color:var(--text-dim); font-size:14px; margin-top:16px; max-width:280px;">Vestuário masculino, itens importados e personalização de nome e número.</p>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 JM Outfit — Vestuário e Importados</span>
+      <span>+55 71 8503-7832 · @jmoutfitt_</span>
+    </div>
+  </div>
+</footer>
+
+<a class="float-wa" href="https://wa.me/557185037832?text=Oi!%20Vim%20pelo%20site%20e%20quero%20saber%20mais." target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
+  <svg viewBox="0 0 32 32" fill="currentColor"><path d="M16.001 3C9.373 3 4 8.373 4 15c0 2.34.652 4.53 1.786 6.4L4 29l7.79-1.755A11.94 11.94 0 0 0 16 27c6.628 0 12-5.373 12-12S22.629 3 16.001 3zm0 21.818c-1.94 0-3.79-.518-5.376-1.503l-.386-.234-4.622 1.041 1.06-4.505-.252-.398A9.77 9.77 0 0 1 5.727 15c0-5.673 4.6-10.273 10.274-10.273S26.273 9.327 26.273 15 20.673 24.818 16 24.818z"/></svg>
+  WhatsApp
+</a>
+
+<script>
+  // scroll reveal
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in-view'); io.unobserve(e.target); } });
+  }, {threshold:0.15});
+  document.querySelectorAll('.reveal, .reveal-stagger').forEach(el=>io.observe(el));
+
+  // jersey live preview
+  const nameInput = document.getElementById('nameInput');
+  const numInput = document.getElementById('numInput');
+  const jerseyName = document.getElementById('jerseyName');
+  const jerseyNumber = document.getElementById('jerseyNumber');
+  const jerseyGlow = document.getElementById('jerseyGlow');
+  let flashTimer;
+  function flash(){
+    jerseyGlow.classList.remove('flash'); void jerseyGlow.offsetWidth;
+    jerseyGlow.classList.add('flash');
+    clearTimeout(flashTimer);
+    flashTimer = setTimeout(()=>jerseyGlow.classList.remove('flash'), 600);
+  }
+  function update(){
+    jerseyName.textContent = (nameInput.value || 'SEU NOME').toUpperCase();
+    jerseyNumber.textContent = numInput.value || '10';
+    flash();
+  }
+  nameInput.addEventListener('input', update);
+  numInput.addEventListener('input', update);
+
+  // widget cursor-follow glow
+  document.querySelectorAll('.link-widget').forEach(w=>{
+    w.addEventListener('mousemove', (e)=>{
+      const r = w.getBoundingClientRect();
+      w.style.setProperty('--mx', ((e.clientX - r.left)/r.width*100)+'%');
+      w.style.setProperty('--my', ((e.clientY - r.top)/r.height*100)+'%');
+    });
+  });
+</script>
+
+</body>
+</html>
